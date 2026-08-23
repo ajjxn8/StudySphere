@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About StudySphere - Platform & Features</title>
+  <meta name="description"
+    content="Discover the mission of StudySphere, our key micro-learning features, interactive student overlays, and client testimonials.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <nav>
+    <a href="index.html" class="brand">StudySphere</a>
+    <div class="links" id="nav-links"></div>
+  </nav>
+
+  <div class="container">
+    <div class="about-hero">
+      <h1>The Future of Micro-Learning</h1>
+      <p>StudySphere is a state-of-the-art educational platform designed to deliver bite-sized, high-retention video
+        lectures for modern learners. Engage, interact, and master subjects at your own pace.</p>
+    </div>
+
+    <div class="section-title">Key Platform Features</div>
+    <div class="grid">
+      <div class="card" style="cursor: default;">
+        <div class="feature-icon">📚</div>
+        <h3>Bite-Sized Lectures</h3>
+        <p>Courses are divided into structured, short playlist lectures, allowing you to learn key concepts efficiently
+          without cognitive overload.</p>
+      </div>
+      <div class="card" style="cursor: default;">
+        <div class="feature-icon">✏️</div>
+        <h3>Interactive Overlays</h3>
+        <p>Pause any video to show custom learning overlays, slides, or drawing tools directly on top of the player
+          canvas.</p>
+      </div>
+      <div class="card" style="cursor: default;">
+        <div class="feature-icon">💬</div>
+        <h3>Active Commenting</h3>
+        <p>Discuss lectures and clarify doubts instantly in the built-in lesson comments sections with other learners.
+        </p>
+      </div>
+    </div>
+
+    <!-- Animated Statistics -->
+    <div class="section-title">StudySphere in Numbers</div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number" id="stat-learners" data-target="12500">0</div>
+        <div class="stat-label">Active Learners</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="stat-lectures" data-target="620">0</div>
+        <div class="stat-label">Micro Lectures</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="stat-completion" data-target="99">0</div>
+        <div class="stat-label">Satisfaction Rate %</div>
+      </div>
+    </div>
+
+    <!-- FAQ Accordion -->
+    <div class="section-title faq-section">Frequently Asked Questions</div>
+    <div id="faq-accordion">
+      <div class="faq-item">
+        <div class="faq-question">What is micro-learning?</div>
+        <div class="faq-answer">
+          Micro-learning is an educational approach that delivers content in small, highly-focused modules. Instead of
+          sitting through long multi-hour lectures, you absorb concepts in 5-to-15 minute increments, which is proven to
+          increase memory retention and completion rates.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Can I become an instructor and upload courses?</div>
+        <div class="faq-answer">
+          Yes! During signup, choose the "Instructor" role. Instructors have access to an Upload dashboard where they
+          can create new courses, upload video files, and manage their curriculum list.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Are videos available offline?</div>
+        <div class="faq-answer">
+          Absolutely. Logging in as a learner lets you download lecture files directly from the video player options
+          bar, so you can continue learning on-the-go.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">How does theme customizability work?</div>
+        <div class="faq-answer">
+          StudySphere supports multiple visual presets (Slate Light, Cyberpunk Neon, Emerald Forest, Oceanic Blue,
+          Netflix Crimson). Users can set their visual preference in the Settings panel which dynamically applies
+          changes immediately across all browsing tabs.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    // Initialize navigation drawer
+    renderNav();
+
+    // FAQ Accordion Toggle Logic
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.parentElement;
+        const isActive = item.classList.contains('active');
+
+        // Close other items
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+
+        if (!isActive) {
+          item.classList.add('active');
+        }
+      });
+    });
+
+    // Statistics Counter Animation
+    const animateCounters = () => {
+      const counters = document.querySelectorAll('.stat-number');
+      const speed = 80; // lower is faster
+
+      counters.forEach(counter => {
+        const updateCount = () => {
+          const target = +counter.getAttribute('data-target');
+          const count = +counter.innerText;
+          const inc = Math.max(1, Math.floor(target / speed));
+
+          if (count < target) {
+            counter.innerText = Math.min(target, count + inc);
+            setTimeout(updateCount, 15);
+          } else {
+            counter.innerText = target + (counter.id === 'stat-learners' ? '+' : '');
+          }
+        };
+        updateCount();
+      });
+    };
+
+    // Trigger statistics counter when scrolled into view (or on load since it's above fold)
+    document.addEventListener('DOMContentLoaded', () => {
+      // Small delay for initial visual feel
+      setTimeout(animateCounters, 300);
+    });
+  </script>
+</body>
+
+</html>

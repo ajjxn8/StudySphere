@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudySphere - Micro-learning Video Lectures Platform</title>
+<meta name="description" content="StudySphere is a premium micro-learning educational video platform where instructors share bite-sized, high-retention video lectures and students learn subjects like Cloud Computing, Mathematics, Physics, Biology, and more.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="brand">StudySphere</a>
+    <div class="links" id="nav-links"></div>
+  </nav>
+
+  <div class="container">
+    <div style="text-align: center; margin-bottom: 30px; margin-top: 10px;">
+      <h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 10px; background: linear-gradient(45deg, var(--primary), #ff7b00); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Learn in Bite-Sized Modules</h1>
+      <p style="color: var(--muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Master cloud computing, sciences, arts, and more with our interactive micro-learning platform.</p>
+    </div>
+
+    <div class="search-bar">
+      <input type="text" id="search-input" placeholder="Search courses by subject (e.g. Cloud Computing, Math, Biology)...">
+      <button id="search-btn">Search</button>
+    </div>
+
+    <div class="section-title">Courses</div>
+    <div class="grid" id="course-grid">
+      <p>Loading courses...</p>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

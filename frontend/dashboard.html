@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instructor Analytics & Course Dashboard - StudySphere</title>
+  <meta name="description" content="View video view counts, dynamic metrics, and manage your courses on the StudySphere Instructor Dashboard.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="brand">StudySphere</a>
+    <div class="links" id="nav-links"></div>
+  </nav>
+
+  <div class="container">
+    <h1 class="section-title">Instructor Dashboard</h1>
+    <p style="color: var(--muted); margin-top: -24px; margin-bottom: 30px;">
+      Manage your course video uploads, edit details, and track real-time student engagement stats.
+    </p>
+
+    <!-- Stats Section -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3>Total Videos</h3>
+        <div class="value" id="stat-total-videos">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Total Views</h3>
+        <div class="value" id="stat-total-views">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Total Downloads</h3>
+        <div class="value" id="stat-total-downloads">0</div>
+      </div>
+    </div>
+
+    <!-- Controls & List Section -->
+    <div class="dashboard-controls">
+      <h3 style="margin: 0; font-weight: 800; font-size: 1.2rem;">My Uploaded Videos</h3>
+      <div class="dashboard-search">
+        <input type="text" id="dashboard-search-input" placeholder="Search by video title or course...">
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table class="dashboard-table">
+        <thead>
+          <tr>
+            <th>Video Details</th>
+            <th>Uploaded On</th>
+            <th>Views</th>
+            <th>Downloads</th>
+            <th style="width: 150px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="videos-table-body">
+          <tr>
+            <td colspan="5" style="text-align: center; color: var(--muted); padding: 40px;">
+              Loading uploads...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Edit Details Modal -->
+  <div class="modal-overlay" id="edit-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit Video Details</h3>
+        <button class="modal-close" id="modal-close-btn">&times;</button>
+      </div>
+      <form id="edit-video-form">
+        <div class="modal-body">
+          <label for="edit-title">Video Title</label>
+          <input type="text" id="edit-title" required>
+          
+          <label for="edit-description">Description</label>
+          <textarea id="edit-description" placeholder="Provide a brief summary or syllabus notes..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-cancel" id="btn-cancel-edit">Cancel</button>
+          <button type="submit" class="btn-save">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

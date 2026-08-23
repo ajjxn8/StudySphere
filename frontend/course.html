@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Playlist & Interactive Lectures - StudySphere</title>
+<meta name="description" content="Watch course lectures and view interactive drawing boards, notes, and comments on StudySphere.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="brand">StudySphere</a>
+    <div class="links" id="nav-links"></div>
+  </nav>
+
+  <div class="container">
+    <!-- Course Meta header (always visible on top) -->
+    <div id="course-header" style="margin-bottom: 24px;">
+      <h1 id="course-title" style="font-size: 2rem; margin: 0 0 8px; font-weight: 800;">Loading Course...</h1>
+      <p id="course-description" style="color: var(--muted); margin: 0; font-size: 1.1rem; line-height: 1.5;"></p>
+    </div>
+
+    <!-- Two-column YouTube playlist layout -->
+    <div class="youtube-layout">
+      <!-- Left side: Main Content (Video Player, Description, Channel info, Comments) -->
+      <div class="main-content">
+        <!-- Playing state -->
+        <div id="player-area" style="display: none;">
+          <div class="video-wrap" style="position: relative; width: 100%; aspect-ratio: 16/9; background: #000; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border);">
+            <video id="player" controls autoplay style="width: 100%; height: 100%; display: block; border: none;"></video>
+            <canvas id="edu-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: none; background: #080808;"></canvas>
+            
+            <!-- Custom controls for the educational canvas overlay (Play/Pause/Timeline) -->
+            <div id="canvas-controls" style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.85); padding: 10px 16px; display: none; align-items: center; gap: 12px; z-index: 5;">
+              <button id="canvas-play-btn" style="background: none; border: none; padding: 0; margin: 0; font-size: 1.2rem; cursor: pointer; color: #fff;">⏸</button>
+              <div id="canvas-timeline-wrap" style="flex: 1; height: 6px; background: #444; border-radius: 3px; position: relative; cursor: pointer;">
+                <div id="canvas-timeline-progress" style="width: 0%; height: 100%; background: var(--primary); border-radius: 3px;"></div>
+              </div>
+              <span id="canvas-time" style="font-size: 0.8rem; color: #aaa; font-family: monospace;">00:00 / 10:00</span>
+            </div>
+          </div>
+          <h1 class="video-header-title" id="video-title">Video Title</h1>
+          
+          <!-- Views and Like/Dislike actions -->
+          <div class="video-stats-bar">
+            <div class="left-stats">
+              <span id="video-views">0 views</span> • <span id="video-date">Just now</span>
+            </div>
+            <div class="right-actions">
+              <button id="like-btn" class="action-btn">
+                <span>👍</span> <span id="like-count">0</span>
+              </button>
+              <button id="dislike-btn" class="action-btn">
+                <span>👎</span> <span id="dislike-count">0</span>
+              </button>
+              <button id="share-btn" class="action-btn">
+                <span>🔗</span> Share
+              </button>
+              <button id="download-btn" class="action-btn">
+                <span>📥</span> Download
+              </button>
+            </div>
+          </div>
+
+          <!-- Channel Info / Subscribe button -->
+          <div class="channel-section">
+            <div class="channel-info">
+              <div class="avatar" id="instructor-avatar">U</div>
+              <div>
+                <div class="channel-name" id="instructor-name">Dr. Angela Yu</div>
+                <div class="subscriber-count" id="subscriber-count">120K subscribers</div>
+              </div>
+            </div>
+            <button class="sub-btn" id="subscribe-btn">Subscribe</button>
+          </div>
+
+          <!-- Detailed video description box -->
+          <div class="video-description-box">
+            <p id="video-description">Video description will appear here.</p>
+          </div>
+
+          <!-- Comment Section -->
+          <div class="section-title">Comments</div>
+          <div id="comment-list" style="margin-bottom: 24px;"></div>
+
+          <form id="comment-form">
+            <textarea id="comment-input" placeholder="Add a public comment..." required></textarea>
+            <button type="submit" class="post-comment-btn">Post Comment</button>
+          </form>
+        </div>
+
+        <!-- Welcome state (shown when no video is selected) -->
+        <div id="welcome-area" class="welcome-box">
+          <div class="play-icon-large">▶</div>
+          <h2>Welcome to this Course</h2>
+          <p>Please select one of the micro-learning lectures from the playlist on the right to start watching!</p>
+        </div>
+      </div>
+
+      <!-- Right side: Sidebar (Playlist/Recommended videos) -->
+      <div class="sidebar">
+        <div class="sidebar-title">Course Playlist</div>
+        <div class="sidebar-list" id="sidebar-video-list">
+          <p style="color: var(--muted); font-size: 0.9rem;">Loading playlist...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Download Sign Up Prompt Modal -->
+  <div class="modal-overlay" id="download-prompt-modal">
+    <div class="modal-content" style="max-width: 440px; text-align: center;">
+      <div class="modal-header" style="justify-content: flex-end; margin-bottom: 0;">
+        <button class="modal-close" id="close-download-prompt-btn">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 10px 10px 20px;">
+        <div style="font-size: 3.5rem; margin-bottom: 16px; animation: pulse 2s infinite;">📥</div>
+        <h3 style="font-size: 1.55rem; font-weight: 800; margin: 0 0 12px; color: var(--text);">Sign Up to Download</h3>
+        <p style="color: var(--muted); font-size: 0.98rem; line-height: 1.5; margin: 0 0 24px;">
+          Create a free account to allocate <strong>dedicated downloadspace</strong> for this device and store your educational video lectures offline.
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <a href="signup.html" class="btn" style="display: block; text-decoration: none; text-align: center; background: var(--primary); color: white; padding: 12px; border-radius: 20px; font-weight: 700; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0;">
+            Create Free Account
+          </a>
+          <a href="login.html" style="color: var(--primary); font-weight: 600; text-decoration: none; font-size: 0.9rem; margin-top: 6px; display: inline-block;">
+            Already have an account? Log In
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/course.js"></script>
+</body>
+</html>
