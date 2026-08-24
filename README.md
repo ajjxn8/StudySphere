@@ -14,7 +14,7 @@ Amazon RDS (database) · Amazon S3 (video/thumbnail storage) · JWT (auth) · AW
 cd backend
 cp .env.example .env      # fill in real values
 npm install
-psql -h <rds-endpoint> -U <user> -d edustream -f schema.sql   # create tables
+psql -h <rds-endpoint> -U <user> -d studysphere -f schema.sql   # create tables
 npm run dev                # starts on http://localhost:3000
 ```
 
