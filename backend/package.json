@@ -1,7 +1,7 @@
 {
   "name": "studysphere-backend",
   "version": "1.0.0",
-  "description": "StudySphere - Micro-learning video platform API (CSBC 252 Capstone)",
+  "description": "EduStream - Micro-learning video platform API (CSBC 252 Capstone)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

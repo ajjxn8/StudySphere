@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNotifications();
 });
 
-// Shared helpers for talking to the StudySphere API and managing the JWT session.
+// Shared helpers for talking to the EduStream API and managing the JWT session.
 // Same-origin deployment: backend serves this frontend, so API_BASE is relative.
 const API_BASE = '/api';
 
@@ -170,7 +170,7 @@ function getNotifications() {
   if (stored) return JSON.parse(stored);
 
   const defaults = [
-    { id: 1, title: 'Welcome to StudySphere! 🎓', message: 'Explore our micro-learning modules and start learning today.', time: 'Just now', read: false },
+    { id: 1, title: 'Welcome to EduStream! 🎓', message: 'Explore our micro-learning modules and start learning today.', time: 'Just now', read: false },
     { id: 2, title: 'Visual Themes Enabled 🎨', message: 'Pause any course lecture to interact with drawings, or head to Settings to choose Cyberpunk, Emerald, Slate or Oceanic themes!', time: '1 hour ago', read: false },
     { id: 3, title: 'Autoplay Added ⚡', message: 'You can now toggle auto-play in settings to play playlist videos sequentially.', time: '5 hours ago', read: false }
   ];

@@ -260,7 +260,7 @@ function checkAudioCues(time, subject, title) {
     ];
   } else {
     cues = [
-      { time: 2, text: `Welcome to this StudySphere lecture on ${subject}. Please follow along as we visualize the slideshow drawing for ${title}.` }
+      { time: 2, text: `Welcome to this EduStream lecture on ${subject}. Please follow along as we visualize the slideshow drawing for ${title}.` }
     ];
   }
 
