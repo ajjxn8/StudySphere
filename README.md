@@ -26,9 +26,9 @@ so there's no separate build step — just open `http://localhost:3000`.
 ## 2. AWS Deployment Steps (maps to the grading rubric)
 
 ### IAM (Required)
-1. Create an IAM Role (not a user with hardcoded keys) named `EduStreamEC2Role` with:
+1. Create an IAM Role (not a user with hardcoded keys) named `StudySphereEC2Role` with:
    - `AmazonS3FullAccess` scoped down to just your bucket (write a custom least-privilege
-     policy: `s3:PutObject`, `s3:GetObject`, `s3:DeleteObject` on `arn:aws:s3:::edustream-media-bucket/*`)
+     policy: `s3:PutObject`, `s3:GetObject`, `s3:DeleteObject` on `arn:aws:s3:::studysphere-media-bucket/*`)
    - `CloudWatchAgentServerPolicy`
 2. Attach this role to your EC2 instance at launch (Instance Settings > IAM Role).
    This means your app never needs `AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY` in `.env`
@@ -36,7 +36,7 @@ so there's no separate build step — just open `http://localhost:3000`.
 
 ### Amazon EC2 (Required)
 1. Launch a `t2.micro` (Free Tier) Amazon Linux 2023 or Ubuntu instance.
-2. Attach the `EduStreamEC2Role` IAM role above.
+2. Attach the `StudySphereEC2Role` IAM role above.
 3. SSH in, install Node.js, clone your repo, `npm install`, set `.env` (DB/S3 values only —
    no AWS keys needed), then run with a process manager: `npm install -g pm2 && pm2 start server.js`.
 
@@ -54,7 +54,7 @@ EC2 instance's Security Group (not the whole internet).
 4. Put the endpoint, username, and password into your EC2 `.env` file — never commit them.
 
 ### Amazon S3 (Required — files are uploaded)
-1. Create a bucket, e.g. `edustream-media-bucket`.
+1. Create a bucket, e.g. `studysphere-media-bucket`.
 2. Block all public access at the bucket level; instead, either:
    - Use signed URLs for playback, or
    - Enable public read only on the specific `videos/*` and `thumbnails/*` prefixes via
