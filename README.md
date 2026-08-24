@@ -1,4 +1,4 @@
-# EduStream — CSBC 252 Capstone Project
+# StudySphere — CSBC 252 Capstone Project
 
 A micro-learning video platform (YouTube-style, education-focused). Instructors upload
 short course videos; learners browse by subject, watch, comment, and track progress.
